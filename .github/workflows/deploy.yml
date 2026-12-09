@@ -26,18 +26,17 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: study-planner/package-lock.json
 
-      - name: Install and build
-        working-directory: study-planner
-        run: |
-          npm ci
-          npm run build
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: study-planner/dist
+          path: dist
 
   deploy:
     environment:
